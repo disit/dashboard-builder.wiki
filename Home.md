@@ -1,3 +1,5 @@
 Welcome to the dashboard-builder wiki!
 
-configuration details are reported in 
+some installation details are reported in [[installation]] page
+
+configuration details are reported in [[configuration]] page
