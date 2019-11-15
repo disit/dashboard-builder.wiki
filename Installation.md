@@ -1,4 +1,4 @@
-# front end installation
+## front end installation
 
     apt install php7.2
     apt install php7.2-mysqli php7.2-ldap php7.2-xml php7.2-curl
