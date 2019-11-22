@@ -14,11 +14,11 @@
     # add extension=solr.so to your php.ini
 
 ### install openldap
-    apt-get install slapd ldap-utils
+    apt-get install slapd ldap-utils phpldapadmin
 
 for basic configuration of openldap see for example https://www.unixmen.com/install-openldap-in-ubuntu-15-10-and-debian-8/
 
-you need to define the roles used by snap4city: Manager, AreaManager, ToolAdmin, RootAdmin, the following are examples written in LDIF (you may need to change the baseDN with that of your LDAP installation)
+you need to define on LDAP the user roles used by snap4city that are: Manager, AreaManager, ToolAdmin, RootAdmin. The following are examples written in LDIF format (you may need to change the base DN with that of your LDAP installation)
 
     dn: cn=Manager,dc=ldap,dc=myorg,dc=org
     cn: Manager
@@ -45,7 +45,7 @@ you need to define the roles used by snap4city: Manager, AreaManager, ToolAdmin,
     objectclass: top
     roleoccupant: cn=root,dc=ldap,dc=myorg,dc=org
 
-for each tool (Dashboard, ProcessLoader, Notificator, IOTDirectory) you need to define a posixGroup and put in this group the users that are allowed to use the tool. For example the following LDIF states that user1, user2, user3, user4 and root belong to group Dashboard.
+Moreover for each tool (Dashboard, ProcessLoader, Notificator, IOTDirectory, etc.) you need to define a posixGroup and put in this group the users that are allowed to use the tool. For example the following LDIF states that user1, user2, user3, user4 and root belong to group Dashboard and thus can use the Dashboard Builder.
 
     dn: cn=Dashboard,dc=ldap,dc=myorg,dc=org
     cn: Dashboard
@@ -79,6 +79,8 @@ A user may belong to specific groups of the organization, the following LDIF exa
     member: cn=user2,dc=ldap,dc=myorg,dc=org
     objectclass: groupOfNames
     ou: MyOrg
+
+We suggest to install phpldapadmin on your server to administer the users.
 
 ### install keycloak
 
