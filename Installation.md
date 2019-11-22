@@ -85,6 +85,37 @@ We suggest to install phpldapadmin on your server to administer the users.
 **Note:** if you are using a newer version of openldap it by default do not allow access to user listing to the anonymous user, some of the snap4city tools currently still use the anonymous user to query the ldap server. If tools fail when searching data on LDAP you can change the ldap configuration to allow read access to the anonymous user.
 
 ### install keycloak
+To install keycloak you can follow this guide https://medium.com/@hasnat.saeed/setup-keycloak-server-on-ubuntu-18-04-ed8c7c79a2d9 but install version **4.8.3-Final** https://downloads.jboss.org/keycloak/4.8.3.Final/keycloak-4.8.3.Final.tar.gz and configure it to be running on port 8088. If you plan to use it on a production environment DO NOT use the H2 database, use a MySQL database.
+
+When you have it running on port 8088, connect to the admin console and:
+1. configure keycloak to use the users of the ldap server
+
+1.1.  select **User Federation** menu and select **Add provider...** and select "ldap"
+- **Edit Mode**: READ_ONLY
+- **Vendor**: Other
+- **Username LDAP attribute**: cn
+- **RDN LDAP attribute**: cn
+- **UUID LDAP attribute**: cn
+- **User Object Classes**: inetOrgPerson
+- **Connection URL**: ldap://127.0.0.1
+- **Users DN**: dc=ldap,dc=myorg,dc=org *(change to the one you choose for your ldap server)*
+- **Authentication Type**: simple
+- **Bind DN**: cn=admin,dc=ldap,dc=myorg,dc=org *(change to the one you choose for your ldap server)*
+- **Bind Credential**: ...the password you choose for your admin user...
+Save and then press on **Synchronize all users** button, if all is ok the users will be added to keycloak db.
+
+1.2 select the "Mappers" and select "Create" button, write a name like "roles" and select "role-ldap-mapper" as Mapper Type, save it and then set the attributes:
+- *LDAP Roles DN*: dc=ldap,dc=myorg,dc=org *(change to the one you choose for your ldap server)*
+- *Role Name LDAP Attribute*: cn
+- *Role Object Classes*: organizationalRole
+- *Membership LDAP Attribute*: roleOccupant
+- *Membership Attribute Type*: DN
+- *Membership User LDAP Attribute*: cn
+- *Mode*: READ_ONLY
+- *User Roles Retrieve Strategy*: LOAD_ROLES_BY_MEMBER_ATTRIBUTE
+Save and then press the **Sync LDAP Roles To Keycloak** button, it will add to keycloak the roles defined on LDAP.
+
+
 
 ### get sources
 checkout the sources and make accessible from /var/www/html the dashboard-builder/dashboard_frontend directory
