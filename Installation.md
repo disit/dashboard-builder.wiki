@@ -115,7 +115,9 @@ Save and then press on **Synchronize all users** button, if all is ok the users 
 - **User Roles Retrieve Strategy**: LOAD_ROLES_BY_MEMBER_ATTRIBUTE
 
 Save and then press the **Sync LDAP Roles To Keycloak** button, it will add to keycloak the roles defined on LDAP.
-2. setup the clients allowed to login using the openid-connect protocol
+
+2. setup the clients allowed to login using the openid-connect protocol, in particular for dashboard-builder add client:
+...TBD...
 
 ### get sources
 checkout the sources and make accessible from /var/www/html the dashboard-builder/dashboard_frontend directory
