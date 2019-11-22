@@ -82,12 +82,9 @@ A user may belong to specific groups of the organization, the following LDIF exa
 
 We suggest to install phpldapadmin on your server to administer the users.
 
+**Note:** if you are using a newer version of openldap it by default do not allow access to user listing to the anonymous user, some of the snap4city tools currently still use the anonymous user to query the ldap server. If tools fail when searching data on LDAP you can change the ldap configuration to allow read access to the anonymous user.
+
 ### install keycloak
 
 ### get sources
 checkout the sources and make accessible from /var/www/html the dashboard-builder/dashboard_frontend directory
-
-
-
-
-
