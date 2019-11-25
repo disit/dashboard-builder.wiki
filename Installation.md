@@ -108,7 +108,7 @@ When you have it running on port 8088, connect to the admin console (http://host
 - **RDN LDAP attribute**: cn
 - **UUID LDAP attribute**: cn
 - **User Object Classes**: inetOrgPerson
-- **Connection URL**: ldap://127.0.0.1
+- **Connection URL**: ldap://127.0.0.1 *(change the IP to the IP address of the ldap server)*
 - **Users DN**: dc=ldap,dc=myorg,dc=org *(change to the one you choose for your ldap server)*
 - **Authentication Type**: simple
 - **Bind DN**: cn=admin,dc=ldap,dc=myorg,dc=org *(change to the one you choose for your ldap server)*
