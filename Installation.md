@@ -98,7 +98,7 @@ We suggest to install phpldapadmin on your server to administer the users.
 ### install keycloak
 To install keycloak you can follow this guide https://medium.com/@hasnat.saeed/setup-keycloak-server-on-ubuntu-18-04-ed8c7c79a2d9 but install version **4.8.3-Final** https://downloads.jboss.org/keycloak/4.8.3.Final/keycloak-4.8.3.Final.tar.gz and configure it to be running on port 8088. If you plan to use it on a production environment DO NOT use the H2 database, use a MySQL database.
 
-When you have it running on port 8088, connect to the admin console and:
+When you have it running on port 8088, connect to the admin console (http://hostname:8088/auth/admin/) and:
 1. configure keycloak to use the users of the ldap server
 
 1.1.  select **User Federation** menu and select **Add provider...** and select "ldap"
@@ -113,6 +113,7 @@ When you have it running on port 8088, connect to the admin console and:
 - **Authentication Type**: simple
 - **Bind DN**: cn=admin,dc=ldap,dc=myorg,dc=org *(change to the one you choose for your ldap server)*
 - **Bind Credential**: ...the password you choose for your admin user...
+
 Save and then press on **Synchronize all users** button, if all is ok the users will be added to keycloak db.
 
 1.2 select the "Mappers" tab and select "Create" button, write a name like "roles" and select "role-ldap-mapper" as Mapper Type, save it and then set the attributes:
@@ -127,8 +128,21 @@ Save and then press on **Synchronize all users** button, if all is ok the users 
 
 Save and then press the **Sync LDAP Roles To Keycloak** button, it will add to keycloak the roles defined on LDAP.
 
-2. setup the clients allowed to login using the openid-connect protocol, in particular for dashboard-builder add client:
-...TBD...
+2. setup the clients allowed to login using the openid-connect protocol, in particular you need a client for dashboard-builder:
+
+2.1. in the "Clients" select "Create" and set **Client ID** "php-dashboard-builder" and press Save.
+
+2.2. Set "Access Type": "confidential" and for the "Valid redirect URIs" set something like "http://hostname/*" where hostname is the hostname (or IP address) that the clients will use to access to the dashboard-builder, then press "Save". In the "Credentials" tab you will find the client secret that you need to set in the dashboard-builder configuration. 
+
+2.3. Select the "Mappers" tab if it is empty press "Add builtin" an then select: "username" and then press "Add selected", it will add the username to the tokens sent to the application.
+
+2.4 Then always in the "Mapper" tab select "Create" button to add the user role, write:
+- "Name": "role", 
+- "Mapper Type": "User Realm Role", 
+- "Mulivalued": ON, 
+- "Token Claim Name": "roles" 
+
+then press "Save".
 
 ### get sources
 checkout the sources and make accessible from /var/www/html the dashboard-builder/dashboard_frontend directory
