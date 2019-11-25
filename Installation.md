@@ -18,7 +18,18 @@
 
 for basic configuration of openldap see for example https://www.unixmen.com/install-openldap-in-ubuntu-15-10-and-debian-8/
 
-you need to define on LDAP the user roles used by snap4city that are: Manager, AreaManager, ToolAdmin, RootAdmin. The following are examples written in LDIF format (you may need to change the base DN with that of your LDAP installation)
+you can add users like the following:
+
+    dn: cn=user1,dc=ldap,dc=myorg,dc=org
+    cn: user1
+    sn: user1
+    userpassword: {SHA}...base64 encoded password hash...
+    objectclass: inetOrgPerson
+    objectclass: organizationalPerson
+    objectclass: person
+    objectclass: top
+
+you need to define on LDAP the user roles used by snap4city that are: Manager, AreaManager, ToolAdmin, RootAdmin. The following are examples written in LDIF format (you need to change the base DN with that of your LDAP installation)
 
     dn: cn=Manager,dc=ldap,dc=myorg,dc=org
     cn: Manager
