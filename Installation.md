@@ -117,12 +117,12 @@ When you have it running on port 8088, connect to the admin console (http://host
 Save and then press on **Synchronize all users** button, if all is ok the users will be added to keycloak db.
 
 1.2 select the "Mappers" tab and select "Create" button, write a name like "roles" and select "role-ldap-mapper" as Mapper Type, save it and then set the attributes:
-- **LDAP Roles DN**: dc=ldap,dc=myorg,dc=org *(change to the one you choose for your ldap server)*
-- **Role Name LDAP Attribute**: cn
+- **LDAP Roles DN**: "dc=ldap,dc=myorg,dc=org" *(change to the one you choose for your ldap server)*
+- **Role Name LDAP Attribute**: "cn"
 - **Role Object Classes**: organizationalRole
 - **Membership LDAP Attribute**: roleOccupant
 - **Membership Attribute Type**: DN
-- **Membership User LDAP Attribute**: cn
+- **Membership User LDAP Attribute**: "cn"
 - **Mode**: READ_ONLY
 - **User Roles Retrieve Strategy**: LOAD_ROLES_BY_MEMBER_ATTRIBUTE
 
@@ -137,10 +137,10 @@ Save and then press the **Sync LDAP Roles To Keycloak** button, it will add to k
 2.3. Select the "Mappers" tab if it is empty press "Add builtin" an then select: "username" and then press "Add selected", it will add the username to the tokens sent to the application.
 
 2.4 Then always in the "Mapper" tab select "Create" button to add the user role, write:
-- "Name": "role", 
-- "Mapper Type": "User Realm Role", 
-- "Mulivalued": ON, 
-- "Token Claim Name": "roles" 
+- **Name**: "role", 
+- **Mapper Type**: "User Realm Role", 
+- **Mulivalued**: ON, 
+- **Token Claim Name**: "roles" 
 
 then press "Save".
 
