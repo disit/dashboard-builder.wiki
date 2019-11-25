@@ -145,4 +145,4 @@ Save and then press the **Sync LDAP Roles To Keycloak** button, it will add to k
 then press "Save".
 
 ### get sources
-checkout the sources and make accessible from /var/www/html the dashboard-builder/dashboard_frontend directory, then you need to configure the application, following the instructions on [configuration] page.
+checkout the sources and make accessible from /var/www/html the dashboard-builder/dashboard_frontend directory, then you need to configure the application, following the instructions on [[Configuration]] page.
