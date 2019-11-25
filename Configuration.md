@@ -62,4 +62,67 @@ the "host" value is used for the database connection, while the database.ini fil
     dbname[test] = "Dashboard"
     dbname[prod] = "Dashboard"
 
-Note: the dbname settings is almost useless and most query explicitly use the Dashboard database.
+**Note:** for the "dbname" settings leave it to Dashboard, as most queries explicitly use the Dashboard database, and currently is useless to change this parameter.
+
+## setting SSO
+
+The **appUrl** parameter in the `general.ini` file is the prefix used to generate the redirect uri after the successful login, thus it has to match to the valid redirect uris registered in the client setting on keycloak.
+
+the sso.ini file contains information used for setting up the login process:
+
+    fileDesc = "OpenIDConnect Single Sign On"
+    customForm = "false";
+    fileDeletable = "false"
+    ssoClientId[desc] = "Client id"
+    ssoClientId[dev] = "php-dashboard-builder"
+    ssoClientId[test] = "php-dashboard-builder"
+    ssoClientId[prod] = "php-dashboard-builder"
+
+    ssoClientSecret[desc] = "Client secret"
+    ssoClientSecret[dev] = "..."
+    ssoClientSecret[test] = "..."
+    ssoClientSecret[prod] = "..."
+
+    ssoEndpointsFromUrl[desc] = "SSO settings inferred from URL"
+    ssoEndpointsFromUrl[dev] = "no"
+    ssoEndpointsFromUrl[test] = "no"
+    ssoEndpointsFromUrl[prod] = "no"
+
+    ssoEndpoint[desc] = "SSO endpoint"
+    ssoEndpoint[dev] = "http://dashboard:8088"
+    ssoEndpoint[test] = "http://dashboard:8088"
+    ssoEndpoint[prod] = "http://dashboard:8088"
+
+    ssoTokenEndpoint[desc] = "SSO token endpoint"
+    ssoTokenEndpoint[dev] = "http://dashboard:8088/auth/realms/master/protocol/openid-connect/token"
+    ssoTokenEndpoint[test] = "http://dashboard:8088/auth/realms/master/protocol/openid-connect/token"
+    ssoTokenEndpoint[prod] = "http://dashboard:8088/auth/realms/master/protocol/openid-connect/token"
+
+    ssoAuthorizationEndpoint[desc] = "SSO Authorization endpoint"
+    ssoAuthorizationEndpoint[dev] = "http://dashboard:8088/auth/realms/master/protocol/openid-connect/auth"
+    ssoAuthorizationEndpoint[test] = "http://dashboard:8088/auth/realms/master/protocol/openid-connect/auth"
+    ssoAuthorizationEndpoint[prod] = "http://dashboard:8088/auth/realms/master/protocol/openid-connect/auth"
+
+    ssoUserinfoEndpoint[desc] = "SSO Userinfo endpoint"
+    ssoUserinfoEndpoint[dev] = "http://dashboard:8088/auth/realms/master/protocol/openid-connect/userinfo"
+    ssoUserinfoEndpoint[test] = "http://dashboard:8088/auth/realms/master/protocol/openid-connect/userinfo"
+    ssoUserinfoEndpoint[prod] = "http://dashboard:8088/auth/realms/master/protocol/openid-connect/userinfo"
+
+    ssoJwksUri[desc] = "SSO Jwks endpoint"
+    ssoJwksUri[dev] = "http://dashboard:8088/auth/realms/master/protocol/openid-connect/certs"
+    ssoJwksUri[test] = "http://dashboard:8088/auth/realms/master/protocol/openid-connect/certs"
+    ssoJwksUri[prod] = "http://dashboard:8088/auth/realms/master/protocol/openid-connect/certs"
+
+    ssoIssuer[desc] = "SSO Issuer"
+    ssoIssuer[dev] = "http://dashboard:8088/auth/realms/master"
+    ssoIssuer[test] = "http://dashboard:8088/auth/realms/master"
+    ssoIssuer[prod] = "http://dashboard:8088/auth/realms/master"
+
+    ssoEndSessionEndpoint[desc] = "SSO EndSession endpoint"
+    ssoEndSessionEndpoint[dev] = "http://dashboard:8088/auth/realms/master/protocol/openid-connect/logout"
+    ssoEndSessionEndpoint[test] = "http://dashboard:8088/auth/realms/master/protocol/openid-connect/logout"
+    ssoEndSessionEndpoint[prod] = "http://dashboard:8088/auth/realms/master/protocol/openid-connect/logout"
+
+You need to set the client secret that you have in client setting of keycloak and change the all the urls to point to the keycloak server.
+
+
