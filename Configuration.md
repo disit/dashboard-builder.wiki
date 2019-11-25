@@ -126,3 +126,4 @@ the sso.ini file contains information used for setting up the login process:
 You need to set the client secret that you have in client setting of keycloak and change the all the urls to point to the keycloak server.
 
 
+
