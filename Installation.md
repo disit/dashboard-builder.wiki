@@ -14,7 +14,7 @@
     # add extension=solr.so to your php.ini
 
 ### install openldap
-    apt-get install slapd ldap-utils phpldapadmin
+    apt-get install slapd ldap-utils
 
 for basic configuration of openldap see for example https://www.unixmen.com/install-openldap-in-ubuntu-15-10-and-debian-8/
 
