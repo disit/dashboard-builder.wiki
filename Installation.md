@@ -144,5 +144,11 @@ Save and then press the **Sync LDAP Roles To Keycloak** button, it will add to k
 
 then press "Save".
 
+### install and configure Ownership API
+see https://github.com/disit/snap4city/tree/master/Ownership-API
+
+### install and configure PersonalData
+see https://github.com/disit/snap4city/tree/master/PersonalDataManager
+
 ### get sources
 checkout the sources and make accessible from /var/www/html the dashboard-builder/dashboard_frontend directory, then you need to configure the application, following the instructions on [[Configuration]] page.
