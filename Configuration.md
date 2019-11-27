@@ -125,5 +125,16 @@ the sso.ini file contains information used for setting up the login process:
 
 You need to set the client secret that you have in client setting of keycloak and change the all the urls to point to the keycloak server.
 
+# setting the Menu
 
+the menu is built using data from the MainMenu, MainMenuSubmenus, MobMainMenu, MobMainMenuSubmenus tables. If you need to change it you have to change directly the tables. In particular for some menu/submenu it is stored the absolute url to the tool providing the feature, the tool is shown in a iframe in the main page using SSO to let user not see that the page is not produced by the main tool. In this case you need to change manually the absolute url on the table.
 
+The "Mob" version of the tables are structured like the other "main" tables but are used for producing the mobile version of the menu.
+
+# setting the organizations
+
+TBD
+
+# setting the cron tasks
+
+TBD
