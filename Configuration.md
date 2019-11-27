@@ -153,6 +153,19 @@ To setup the cron tasks run crontab -e and write the following:
 
     * * * * * /var/www/html/dashboardSmartCity/ScheduledTasks/run-iotapp.sh
     0 * * * * /var/www/html/dashboardSmartCity/ScheduledTasks/run.sh
-    30 * * * * /var/www/html/dashboardSmartCity/ScheduledTasks/run-health.sh
     */10 * * * * /var/www/html/dashboardSmartCity/ScheduledTasks/run-10min.sh
+    30 * * * * /var/www/html/dashboardSmartCity/ScheduledTasks/run-health.sh
+
+In particular:
+- **run-iotapp.sh** is executed every minute and it runs in sequence:
+  - **IOT_Sensor_FeedDashboardWizard.php** to get IoT sensors from the KB
+  - **IOT_App_FeedDashboardWizard.php** to get metrics generated from the IoT Apps
+  - **Personal_Data_FeedDashboardWizard.php** to get MyKPI, MyPOI and MyData from the personal data
+  - **IOT_Actuator_FeedDashboardWizard.php** to get IoT actuators from the KB
+- **run-10min.sh** is executed every 10 minutes and it runs the health check of the car park predictions
+- **run-health.sh** is executed every 30 minutes and it runs the health check of all the data that is present in the wizard.
+- **run.sh** is executed every hour and it runs in sequence:
+  - **FeedDasbhoardWizard.php** to get sensors (not IoT sensors) from the KB
+  - **Heatmap_FeedDashboardWizard.php** to get heatmaps from the geoserver
+
 
