@@ -147,7 +147,7 @@ the organization information is stored in the "Organizatons" table:
 
 some PHP tasks are run periodically to populate the Dashboard.DashboardWizard table with the IoT devices, services etc. that are present on the service map KB. These scripts are run via some .sh scripts that are in the ScheduledTasks directory, you may change these scripts to run or not some checks depending on your data and configurations. 
 
-To setup the cron tasks run crontab -e and write the following:
+To setup the cron tasks run `crontab -e` and write the following (changing the paths if needed):
 
     @reboot rm /var/www/html/dashboardSmartCity/ScheduledTasks/running*.txt
 
@@ -168,4 +168,4 @@ In particular:
   - **FeedDasbhoardWizard.php** to get sensors (not IoT sensors) from the KB
   - **Heatmap_FeedDashboardWizard.php** to get heatmaps from the geoserver
 
-
+Moreover consider that the scripts make a "cd" to the directory itself, thus if their location is changed they need to be modified accordingly, the scripts write a log file so the user running the cron tasks have to have write access to the directory.
