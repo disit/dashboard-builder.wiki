@@ -131,9 +131,11 @@ the menu is built using data from the MainMenu, MainMenuSubmenus, MobMainMenu, M
 
 The "Mob" version of the tables are structured like the other "main" tables but are used for producing the mobile version of the menu.
 
+The menu shown to users depends also on the "domain" used to connect to the tool, the available domains are identified in the domains table. On the basis of the hostname used in the url to connect to the tool it is identified the domain and thus the menu to be shown to the users.
+
 ## setting the organizations
 
-TBD
+
 
 ## setting the cron tasks
 
