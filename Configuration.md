@@ -134,8 +134,14 @@ The "Mob" version of the tables are structured like the other "main" tables but 
 The menu shown to users depends also on the "domain" used to connect to the tool, the available domains are identified in the domains table. On the basis of the hostname used in the url to connect to the tool it is identified the domain and thus the menu to be shown to the users.
 
 ## setting the organizations
-
-
+the organization information is stored in the "Organizatons" table:
+- **organizationName**: name and identifier used for the organization
+- **kbUrl**: base url to be used for the servicemap serving data of the organization (more organizations can use the same servicemap)
+- **gpsCentreLatLng**: latitude,longitude of the organization
+- **zoomLevel**: zoom level to be used on a map
+- **lang**: the language to be used for the organization
+- **broker**: name of the broker to be used for the organization
+- **orionIP**: base url to be used to interact with the orion broker
 
 ## setting the cron tasks
 
