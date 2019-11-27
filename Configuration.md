@@ -145,4 +145,14 @@ the organization information is stored in the "Organizatons" table:
 
 ## setting the cron tasks
 
-TBD
+some PHP tasks are run periodically to populate the Dashboard.DashboardWizard table with the IoT devices, services etc. that are present on the service map KB. These scripts are run via some .sh scripts that are in the ScheduledTasks directory, you may change these scripts to run or not some checks depending on your data and configurations. 
+
+To setup the cron tasks run crontab -e and write the following:
+
+    @reboot rm /var/www/html/dashboardSmartCity/ScheduledTasks/running*.txt
+
+    * * * * * /var/www/html/dashboardSmartCity/ScheduledTasks/run-iotapp.sh
+    0 * * * * /var/www/html/dashboardSmartCity/ScheduledTasks/run.sh
+    30 * * * * /var/www/html/dashboardSmartCity/ScheduledTasks/run-health.sh
+    */10 * * * * /var/www/html/dashboardSmartCity/ScheduledTasks/run-10min.sh
+
