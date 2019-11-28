@@ -125,14 +125,6 @@ the sso.ini file contains information used for setting up the login process:
 
 You need to set the client secret that you have in client setting of keycloak and change the all the urls to point to the keycloak server.
 
-## setting the menu
-
-the menu is built using data from the MainMenu, MainMenuSubmenus, MobMainMenu, MobMainMenuSubmenus tables. If you need to change it you have to change directly the tables. In particular for some menu/submenu it is stored the absolute url to the tool providing the feature, the tool is shown in a iframe in the main page using SSO to let user not see that the page is not produced by the main tool. In this case you need to change manually the absolute url on the table.
-
-The "Mob" version of the tables are structured like the other "main" tables but are used for producing the mobile version of the menu.
-
-The menu shown to users depends also on the "domain" used to connect to the tool, the available domains are identified in the domains table. On the basis of the hostname used in the url to connect to the tool it is identified the domain and thus the menu to be shown to the users.
-
 ## setting the organizations
 the organization information is stored in the "Organizatons" table:
 - **organizationName**: name and identifier used for the organization
@@ -142,6 +134,14 @@ the organization information is stored in the "Organizatons" table:
 - **lang**: the language to be used for the organization
 - **broker**: name of the broker to be used for the organization
 - **orionIP**: base url to be used to interact with the orion broker
+
+## setting the menu
+
+the menu is built using data from the MainMenu, MainMenuSubmenus, MobMainMenu, MobMainMenuSubmenus tables. If you need to change it you have to change directly the tables. In particular for some menu/submenu it is stored the absolute url to the tool providing the feature, the tool is shown in a iframe in the main page using SSO to let user not see that the page is not produced by the main tool. In this case you need to change manually the absolute url on the table. Moreover if you have set your own organization name you need to change or add it to the organizations column.
+
+The "Mob" version of the tables are structured like the other "main" tables but are used for producing the mobile version of the menu.
+
+The menu shown to users depends also on the "domain" used to connect to the tool, the available domains are identified in the domains table. On the basis of the hostname used in the url to connect to the dashboard-builder it is identified the domain and thus the menu to be shown to the users.
 
 ## setting the cron tasks
 
